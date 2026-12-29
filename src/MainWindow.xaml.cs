@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -7,6 +9,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using Linguist.Analysis;
 
 namespace Linguist
@@ -159,6 +162,20 @@ namespace Linguist
             Info.Visibility = Visibility.Visible;
             Body.IsEnabled = false;
             DismissButton.Focus();
+        }
+
+        private void OpenProject(object sender, RequestNavigateEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true })?.Dispose();
+            }
+            catch (Win32Exception)
+            {
+                MessageBox.Show(this, "Не удалось открыть браузер.\n" + e.Uri.AbsoluteUri,
+                    "Linguist", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
 
         private void Dismiss()

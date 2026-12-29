@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Linguist.Analysis;
@@ -163,6 +164,10 @@ namespace Linguist.Tests
             Equal(869, all.Length, "icon coverage");
             Equal(200, logos, "Material Icon Theme icons");
             var window = new MainWindow();
+            var link = (Hyperlink)window.FindName("ProjectLink");
+            Equal("https://github.com/Nlko973/Linguist", link.NavigateUri.AbsoluteUri, "project URL");
+            var credit = (TextBlock)link.Parent;
+            Equal(true, new TextRange(credit.ContentStart, credit.ContentEnd).Text.Contains("Niko"), "author credit");
             var frame = (Grid)window.Content;
             frame.Background = window.Background;
             var view = (ResultsView)window.FindName("Results");
@@ -184,17 +189,25 @@ namespace Linguist.Tests
             Equal(0.0, ((ScrollViewer)view.FindName("Scroll")).ScrollableHeight, "seven visible languages");
             Equal(3, chart.Children.OfType<Border>().Count(s => s.Child.Visibility == Visibility.Visible), "icons on wide segments");
             var preview = Environment.GetEnvironmentVariable("LINGUIST_TEST_RENDER");
-            if (!string.IsNullOrEmpty(preview))
+            void SavePreview(string path, int scale)
             {
-                var bitmap = new RenderTargetBitmap((int)size.Width * 2, (int)size.Height * 2, 192, 192, PixelFormats.Pbgra32);
+                if (string.IsNullOrEmpty(path)) return;
+                var bitmap = new RenderTargetBitmap((int)size.Width * scale, (int)size.Height * scale,
+                    96 * scale, 96 * scale, PixelFormats.Pbgra32);
                 bitmap.Render(frame);
                 var png = new PngBitmapEncoder();
                 png.Frames.Add(BitmapFrame.Create(bitmap));
-                using (var stream = File.Create(preview)) png.Save(stream);
+                using (var stream = File.Create(path)) png.Save(stream);
             }
+            SavePreview(preview, 2);
             size = new Size(window.MinWidth, window.MinHeight);
             Layout();
             Equal(true, ((ScrollViewer)view.FindName("Scroll")).ScrollableHeight > 0, "scrolling in small window");
+            var info = (Grid)window.FindName("Info");
+            info.Visibility = Visibility.Visible;
+            Layout();
+            Equal(true, credit.ActualWidth >= credit.DesiredSize.Width && credit.ActualHeight > 0, "credit fits dialog");
+            SavePreview(Path.ChangeExtension(preview, "about.png"), 1);
             view.Show(Scan("empty"));
             Equal(0, chart.Children.Count, "no stale segments");
             Equal(Visibility.Visible, ((FrameworkElement)view.FindName("Empty")).Visibility, "empty state");

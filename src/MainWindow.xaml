@@ -122,6 +122,11 @@
                         <Image Width="32" Height="32" Source="{StaticResource Logo}"/>
                         <TextBlock Margin="10,0" Text="Linguist" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
                     </DockPanel>
+                    <TextBlock Margin="0,15,0,0" FontSize="14" Foreground="{StaticResource Muted}">
+                        Автор — <Run FontWeight="SemiBold" Foreground="{StaticResource Ink}">Niko</Run>   ·   <Hyperlink
+                            x:Name="ProjectLink" Foreground="{StaticResource Purple}" NavigateUri="https://github.com/Nlko973/Linguist"
+                            RequestNavigate="OpenProject">github.com/Nlko973/Linguist</Hyperlink>
+                    </TextBlock>
                     <TextBlock FontSize="14" LineHeight="21" TextWrapping="Wrap" Margin="0,18,0,12"
                                Text="Доли языков считаются по размеру исходников в байтах. Библиотеки, документация и сгенерированный код по возможности исключаются."/>
                     <TextBlock Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" LineHeight="19"
