@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>Assets\Linguist.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Linguist</Product>
+    <Description>Анализ языков программирования в локальных проектах</Description>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*" WithCulture="false" LogicalName="Linguist.Data.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Linguist.Tests" />
+  </ItemGroup>
+  <Target Name="CopyPortableApplication" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\dist" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

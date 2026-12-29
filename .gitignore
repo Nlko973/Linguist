@@ -1,0 +1,26 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/__pycache__/
+.vs/
+.idea/
+/.vscode/
+/dist/
+/artifacts/
+*.user
+*.suo
+*.log
+*.tmp
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# Local settings and signing certificates.
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+settings.local.json

@@ -1,0 +1,57 @@
+<Viewbox x:Class="Linguist.Views.FolderArt"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         Stretch="Uniform" IsHitTestVisible="False">
+    <Canvas Width="380" Height="206">
+        <Ellipse Width="294" Height="105" Canvas.Left="43" Canvas.Top="57"
+                 Stroke="#CDC3FA" StrokeThickness="1.3" StrokeDashArray="3.5,4">
+            <Ellipse.RenderTransform>
+                <RotateTransform Angle="-11" CenterX="147" CenterY="52"/>
+            </Ellipse.RenderTransform>
+        </Ellipse>
+        <Ellipse Width="188" Height="13" Canvas.Left="96" Canvas.Top="179" Fill="#466E4BDA">
+            <Ellipse.Effect><BlurEffect Radius="20"/></Ellipse.Effect>
+        </Ellipse>
+        <Path Fill="#6B4BD8" Data="M104,65 Q103,53 115,53 L156,53 C165,53 167,56 174,66 L254,66 Q267,66 268,79 L277,164 Q278,179 264,179 L129,179 Q114,179 113,165 Z"/>
+        <Path Fill="#8362F6" Data="M103,62 Q102,51 114,51 L154,51 C163,51 166,54 173,64 L253,64 Q266,64 267,77 L274,144 L113,156 Z"/>
+        <Border Canvas.Left="134" Canvas.Top="43" Width="113" Height="111" Background="#DED7FF" CornerRadius="10">
+            <Border.RenderTransform><RotateTransform Angle="-11"/></Border.RenderTransform>
+        </Border>
+        <Canvas Canvas.Left="157" Canvas.Top="21">
+            <Canvas.RenderTransform><RotateTransform Angle="9"/></Canvas.RenderTransform>
+            <Path Data="M0,11 Q0,0 11,0 H86 L112,25 V108 H0 Z" Fill="#FDFDFF" Stroke="#D5CEFA" StrokeThickness="1.4"/>
+            <Path Data="M86,0 L112,25 H95 Q86,25 86,16 Z" Fill="#E3DFFF"/>
+            <Path Stroke="#9C8AF4" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M17,21 H45 M28,34 H55 M55,48 H89"/>
+            <Path Stroke="#53CBB1" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M66,34 H78 M28,61 H68"/>
+            <Path Stroke="#FFB563" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M28,48 H43"/>
+        </Canvas>
+        <Path Data="M107,99 Q105,87 119,87 H184 C198,87 199,78 215,78 H284 Q298,78 295,93 L280,165 Q277,182 262,182 H127 Q114,182 112,168 Z">
+            <Path.Fill>
+                <LinearGradientBrush StartPoint="0.2,0" EndPoint="0.7,1">
+                    <GradientStop Color="#B7A7FF" Offset="0"/>
+                    <GradientStop Color="#957CFC" Offset="0.46"/>
+                    <GradientStop Color="#7150E8" Offset="1"/>
+                </LinearGradientBrush>
+            </Path.Fill>
+        </Path>
+        <Path Stroke="#66FFFFFF" StrokeThickness="2" Data="M108,99 Q106,88 119,88 H184 C198,88 199,79 215,79 H284 Q297,79 294,93"/>
+        <Path Stroke="#FEFEFF" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="6"
+              Data="M180,119 L167,130 L178,141 M207,113 L192,148 M219,119 L230,130 L217,141"/>
+        <Border Canvas.Left="40" Canvas.Top="64" Width="45" Height="45" CornerRadius="13" Background="#E0FAF3" BorderBrush="White" BorderThickness="2">
+            <Border.RenderTransform><RotateTransform Angle="-13" CenterX="22" CenterY="22"/></Border.RenderTransform>
+            <Border.Effect><DropShadowEffect BlurRadius="12" ShadowDepth="4" Color="#357F79" Opacity=".12"/></Border.Effect>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#13A084" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M7,0 C0,0 6,9 0,10 C6,11 0,20 7,20 M15,0 C22,0 16,9 22,10 C16,11 22,20 15,20"/>
+        </Border>
+        <Border Canvas.Left="303" Canvas.Top="119" Width="40" Height="40" CornerRadius="12" Background="#FFEDCF" BorderBrush="White" BorderThickness="2">
+            <Border.RenderTransform><RotateTransform Angle="12" CenterX="20" CenterY="20"/></Border.RenderTransform>
+            <Border.Effect><DropShadowEffect BlurRadius="12" ShadowDepth="4" Color="#BC8844" Opacity=".13"/></Border.Effect>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#E39035" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M8,1 L4,19 M16,1 L12,19 M3,6 H20 M0,14 H17"/>
+        </Border>
+        <Path Fill="#8E74F9" Data="M295,18 Q296,29 306,30 Q296,31 295,42 Q294,31 284,30 Q294,29 295,18"/>
+        <Path Fill="#B3A1FA" Data="M75,145 Q76,153 84,154 Q76,155 75,164 Q74,155 66,154 Q74,153 75,145"/>
+        <Ellipse Canvas.Left="99" Canvas.Top="23" Width="8" Height="8" Fill="#FFBD65"/>
+        <Ellipse Canvas.Left="342" Canvas.Top="68" Width="6" Height="6" Fill="#8DDCC9"/>
+    </Canvas>
+</Viewbox>
