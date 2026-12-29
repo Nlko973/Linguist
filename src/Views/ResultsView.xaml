@@ -56,10 +56,11 @@
                 </DockPanel>
                 <Grid Grid.Row="1" x:Name="Bar" Height="32" Margin="0,16,0,13" SizeChanged="BarSizeChanged" UseLayoutRounding="False"/>
                 <ScrollViewer Grid.Row="2" x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="-9,0,-9,10">
-                    <ItemsControl x:Name="Legend" HorizontalContentAlignment="Stretch">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
+                    <ItemsControl x:Name="Legend" HorizontalContentAlignment="Stretch" VerticalAlignment="Top">
+                        <ItemsControl.Resources>
+                            <ItemsPanelTemplate x:Key="List"><StackPanel/></ItemsPanelTemplate>
+                            <ItemsPanelTemplate x:Key="Columns"><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                        </ItemsControl.Resources>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border CornerRadius="9" Padding="9,6" Margin="{Binding Spacing}" ToolTip="{Binding Hint}"
@@ -74,14 +75,14 @@
                                             </Style.Triggers>
                                         </Style>
                                     </Border.Style>
-                                    <DockPanel>
+                                    <DockPanel VerticalAlignment="Center">
                                         <Image DockPanel.Dock="Left" Source="{Binding Icon}" Width="27" Height="27" Margin="0,0,12,0"
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
                                             <Ellipse Width="10" Height="10" Fill="{Binding Brush}" Stroke="#19000000" StrokeThickness="1" Margin="0,1,7,0"/>
                                             <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#4F556B" Text="{Binding Percent}"/>
                                         </StackPanel>
-                                        <StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                                             <TextBlock Text="{Binding Details}" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>

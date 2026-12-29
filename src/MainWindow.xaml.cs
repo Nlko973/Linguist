@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using Linguist.Analysis;
 
@@ -18,12 +19,15 @@ namespace Linguist
     {
         private CancellationTokenSource _scan;
         private string _lastFolder;
+        private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
+        private DateTime _nextRefresh;
 
         public MainWindow()
         {
             InitializeComponent();
             Results.ChooseRequested += ChooseFolder;
             Results.RefreshRequested += Refresh;
+            RepositoryCard.DataContext = ProjectMetadata.Offline;
             License.Text = "GitHub Linguist\n\n" + ReadLicense("License.txt") +
                 "\n\nMaterial Icon Theme\n\n" + ReadLicense("Icons.License.txt");
         }
@@ -157,11 +161,60 @@ namespace Linguist
             e.Handled = true;
         }
 
-        private void AboutClick(object sender, RoutedEventArgs e)
+        private async void AboutClick(object sender, RoutedEventArgs e)
         {
+            ShowDetails(false);
             Info.Visibility = Visibility.Visible;
             Body.IsEnabled = false;
             DismissButton.Focus();
+            if (DateTime.UtcNow < _nextRefresh) return;
+
+            var token = _lifetime.Token;
+            _nextRefresh = DateTime.UtcNow.AddSeconds(30);
+            var metadata = await Task.Run(() => ProjectMetadata.TryFetchAsync(token));
+            if (token.IsCancellationRequested) return;
+            if (metadata == null)
+            {
+                ProjectSource.Text = "Локальные данные";
+                return;
+            }
+            _nextRefresh = DateTime.UtcNow.AddMinutes(10);
+            RepositoryCard.DataContext = metadata;
+            ProjectSource.Text = "Данные с GitHub";
+            if (metadata.Avatar != null) SetPortrait(metadata.Avatar);
+        }
+
+        private void SetPortrait(byte[] bytes)
+        {
+            try
+            {
+                using (var stream = new MemoryStream(bytes, false))
+                {
+                    var image = new BitmapImage();
+                    image.BeginInit();
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.DecodePixelWidth = 160;
+                    image.StreamSource = stream;
+                    image.EndInit();
+                    image.Freeze();
+                    Portrait.Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill };
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is NotSupportedException || ex is FormatException ||
+                                       ex is ArgumentException || ex is COMException)
+            {
+                // A failed avatar must leave the bundled portrait intact.
+            }
+        }
+
+        private void ToggleDetailsClick(object sender, RoutedEventArgs e) => ShowDetails(Details.Visibility != Visibility.Visible);
+
+        private void ShowDetails(bool show)
+        {
+            RepositoryCard.Visibility = ProjectSource.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+            Details.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            SectionTitle.Text = show ? "Назад к проекту" : "Об анализе и лицензиях";
+            SectionArrow.RenderTransform = show ? new RotateTransform(180) : Transform.Identity;
         }
 
         private void OpenProject(object sender, RequestNavigateEventArgs e)
@@ -190,7 +243,12 @@ namespace Linguist
         private void BackdropClick(object sender, MouseButtonEventArgs e) => Dismiss();
         private void ChooseClick(object sender, RoutedEventArgs e) => ChooseFolder();
         private void CancelClick(object sender, RoutedEventArgs e) => _scan?.Cancel();
-        private void OnClosed(object sender, EventArgs e) => _scan?.Cancel();
+        private void OnClosed(object sender, EventArgs e)
+        {
+            _scan?.Cancel();
+            _lifetime.Cancel();
+            _lifetime.Dispose();
+        }
         private void CloseClick(object sender, RoutedEventArgs e) => Close();
         private void MinimizeClick(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
         private void ZoomClick(object sender, RoutedEventArgs e) =>

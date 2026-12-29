@@ -122,6 +122,44 @@
         <Setter Property="Padding" Value="9,0"/>
         <Setter Property="Height" Value="34"/>
     </Style>
+    <Style x:Key="RoundButton" TargetType="Button">
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value>
+                <Style TargetType="Control">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Control">
+                                <Ellipse Stroke="#8065EC" StrokeThickness="1.5" Margin="1"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="16">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#EAE6FF"/>
+                <Setter Property="Foreground" Value="{StaticResource Purple}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#DBD4FF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     <Style x:Key="Caption" TargetType="Button">
         <Setter Property="Width" Value="46"/>
         <Setter Property="Height" Value="42"/>

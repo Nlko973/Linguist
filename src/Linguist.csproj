@@ -12,6 +12,9 @@
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Resource Include="Assets\Author.jpg" />
     <EmbeddedResource Include="Data\*" WithCulture="false" LogicalName="Linguist.Data.%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Linguist.Tests" />
   </ItemGroup>

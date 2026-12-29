@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Linguist.Analysis;
 using Linguist.Views;
 
@@ -27,6 +28,7 @@ namespace Linguist.Tests
                 Directory.CreateDirectory(Root);
                 FolderRulesTests.Run();
                 Console.WriteLine("Folder rules passed.");
+                ProjectMetadataTests.Run();
                 TestCatalog();
                 TestFilters();
                 TestErrors();
@@ -151,8 +153,10 @@ namespace Linguist.Tests
             Equal("11 файлов", Display.Files(11), "plural");
             Equal("22 файла", Display.Files(22), "plural");
 
+            // Load the app styles without scheduling a second window via StartupUri.
             var app = new App();
-            app.InitializeComponent();
+            app.Resources.MergedDictionaries.Add(new ResourceDictionary
+                { Source = new Uri("/Linguist;component/Assets/Styles.xaml", UriKind.Relative) });
             var all = new LanguageCatalog().Languages.ToArray();
             int logos = 0;
             foreach (var language in all)
@@ -207,7 +211,62 @@ namespace Linguist.Tests
             info.Visibility = Visibility.Visible;
             Layout();
             Equal(true, credit.ActualWidth >= credit.DesiredSize.Width && credit.ActualHeight > 0, "credit fits dialog");
+            var repo = (Border)window.FindName("RepositoryCard");
+            var description = (TextBlock)window.FindName("RepositoryDescription");
+            var portrait = (Border)window.FindName("Portrait");
+            Equal(ProjectMetadata.Offline.Description, description.Text, "offline project description");
+            Equal(true, ((ImageBrush)portrait.Background).ImageSource.Width > 0, "bundled GitHub avatar");
+            Equal(true, repo.ActualWidth < size.Width && repo.ActualHeight > 150, "repository card at minimum size");
             SavePreview(Path.ChangeExtension(preview, "about.png"), 1);
+            var toggle = (Button)window.FindName("ToggleDetails");
+            toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Layout();
+            Equal(Visibility.Visible, ((FrameworkElement)window.FindName("Details")).Visibility, "analysis and licenses");
+            Equal(Visibility.Visible, credit.Visibility, "credit remains available");
+            SavePreview(Path.ChangeExtension(preview, "details.png"), 1);
+            toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Equal(Visibility.Visible, repo.Visibility, "return to repository");
+            if (Environment.GetEnvironmentVariable("LINGUIST_TEST_ONLINE") == "1")
+            {
+                var previous = portrait.Background;
+                var wait = new DispatcherFrame();
+                var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+                var deadline = DateTime.UtcNow.AddSeconds(7);
+                timer.Tick += (s, e) =>
+                {
+                    if (repo.DataContext != ProjectMetadata.Offline || DateTime.UtcNow >= deadline)
+                        wait.Continue = false;
+                };
+                timer.Start();
+                window.Dispatcher.BeginInvoke(new Action(() =>
+                    ((Button)window.FindName("InfoButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent))));
+                Dispatcher.PushFrame(wait);
+                timer.Stop();
+                Layout();
+                Equal(false, repo.DataContext == ProjectMetadata.Offline, "GitHub data reached the view");
+                Equal(false, previous == portrait.Background, "GitHub avatar reached the view");
+                SavePreview(Path.ChangeExtension(preview, "online.png"), 1);
+            }
+            info.Visibility = Visibility.Collapsed;
+
+            var single = new LanguageShare(new LanguageCatalog().Detect("Program.cs", ""));
+            for (int i = 0; i < 51; i++) single.Add(11001);
+            size = new Size(window.Width, window.Height);
+            view.Show(new ScanResult(@"C:\Projects\SkyCharacterStudio", new[] { single }, 0));
+            Layout();
+            var legend = (ItemsControl)view.FindName("Legend");
+            var firstRow = (FrameworkElement)legend.ItemContainerGenerator.ContainerFromIndex(0);
+            Equal(true, firstRow.ActualHeight >= 40 && firstRow.ActualHeight <= 64, "compact single language row");
+            Equal(true, firstRow.ActualWidth >= chart.ActualWidth, "single language uses full width");
+            SavePreview(Path.ChangeExtension(preview, "single.png"), 1);
+            view.Show(new ScanResult(@"C:\Projects\Atlas", sample.Languages.Take(3), 0));
+            Layout();
+            Equal(true, legend.ActualHeight <= 3 * 64, "compact three-language list");
+            SavePreview(Path.ChangeExtension(preview, "three.png"), 1);
+            view.Show(sample);
+            Layout();
+            Equal(true, ((FrameworkElement)legend.ItemContainerGenerator.ContainerFromIndex(0)).ActualWidth < chart.ActualWidth * .6,
+                "two columns restored for many languages");
             view.Show(Scan("empty"));
             Equal(0, chart.Children.Count, "no stale segments");
             Equal(Visibility.Visible, ((FrameworkElement)view.FindName("Empty")).Visibility, "empty state");

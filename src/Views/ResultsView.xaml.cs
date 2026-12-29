@@ -41,7 +41,10 @@ namespace Linguist.Views
 
             Bar.Children.Clear();
             Bar.ColumnDefinitions.Clear();
-            _rows = result.Languages.Select((share, i) => new Row(share, result.Bytes, i)).ToArray();
+            bool singleColumn = result.Languages.Count <= 4;
+            Legend.ItemsPanel = (ItemsPanelTemplate)Legend.FindResource(singleColumn ? "List" : "Columns");
+            VerticalAlignment = singleColumn && !empty ? VerticalAlignment.Center : VerticalAlignment.Stretch;
+            _rows = result.Languages.Select((share, i) => new Row(share, result.Bytes, i, singleColumn)).ToArray();
             for (int i = 0; i < _rows.Length; i++)
             {
                 var row = _rows[i];
@@ -127,7 +130,7 @@ namespace Linguist.Views
             public ImageSource Icon { get; }
             public Border Segment { get; }
 
-            public Row(LanguageShare share, long total, int index)
+            public Row(LanguageShare share, long total, int index, bool singleColumn)
             {
                 Bytes = share.Bytes;
                 Name = share.Name;
@@ -137,7 +140,8 @@ namespace Linguist.Views
                 Brush.Freeze();
                 Percent = Display.Percent(share.Bytes, total);
                 Details = $"{Display.Files(share.Files)}  ·  {Display.Size(share.Bytes)}";
-                Spacing = index % 2 == 0 ? new Thickness(0, 0, 22, 0) : new Thickness(22, 0, 0, 0);
+                if (!singleColumn)
+                    Spacing = index % 2 == 0 ? new Thickness(0, 0, 22, 0) : new Thickness(22, 0, 0, 0);
                 var image = new Image { Source = Icon, Width = 16, Height = 16 };
                 RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
                 Segment = new Border

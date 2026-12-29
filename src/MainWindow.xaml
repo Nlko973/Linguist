@@ -23,11 +23,11 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                     WindowChrome.IsHitTestVisibleInChrome="True">
-            <Button x:Name="InfoButton" Style="{StaticResource Ghost}" ToolTip="О программе" AutomationProperties.Name="О программе"
-                    Click="AboutClick" Margin="0,6,14,0" Width="36">
+            <Button x:Name="InfoButton" Style="{StaticResource RoundButton}" ToolTip="О программе" AutomationProperties.Name="О программе"
+                    Click="AboutClick" Margin="0,0,16,0">
                 <Path Style="{StaticResource Icon}" Data="{StaticResource InfoIcon}"/>
             </Button>
-            <Border Width="1" Height="17" Background="#DADDE8" Margin="0,4,6,0"/>
+            <Border Width="1" Height="17" Background="#DADDE8" Margin="0,0,6,0"/>
             <Button Style="{StaticResource Caption}" Click="MinimizeClick" AutomationProperties.Name="Свернуть">
                 <Path Style="{StaticResource Icon}" Width="11" Height="1" StrokeThickness="1" Data="M0,0 H10"/>
             </Button>
@@ -112,30 +112,116 @@
         </StackPanel>
         <Grid x:Name="Info" Grid.RowSpan="3" Background="#660E1227" Visibility="Collapsed"
               WindowChrome.IsHitTestVisibleInChrome="True" KeyboardNavigation.TabNavigation="Cycle" MouseDown="BackdropClick">
-            <Border Style="{StaticResource Card}" Width="466" MaxHeight="420" VerticalAlignment="Center" Padding="26,22,26,24" MouseDown="CardClick">
+            <Border Style="{StaticResource Card}" Width="524" VerticalAlignment="Center" Padding="24,19,24,17" MouseDown="CardClick">
                 <StackPanel>
-                    <DockPanel>
-                        <Button x:Name="DismissButton" DockPanel.Dock="Right" Style="{StaticResource Ghost}" HorizontalAlignment="Right"
+                    <DockPanel Margin="0,0,-6,16">
+                        <Button x:Name="DismissButton" DockPanel.Dock="Right" Style="{StaticResource RoundButton}" HorizontalAlignment="Right"
                                 Click="DismissClick" AutomationProperties.Name="Закрыть сведения">
                             <Path Style="{StaticResource Icon}" Width="14" Height="14" Data="{StaticResource CloseIcon}"/>
                         </Button>
-                        <Image Width="32" Height="32" Source="{StaticResource Logo}"/>
-                        <TextBlock Margin="10,0" Text="Linguist" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
+                        <Image Width="26" Height="26" Source="{StaticResource Logo}"/>
+                        <TextBlock Margin="10,0" Text="О программе" FontWeight="SemiBold" FontSize="18" VerticalAlignment="Center"/>
                     </DockPanel>
-                    <TextBlock Margin="0,15,0,0" FontSize="14" Foreground="{StaticResource Muted}">
+                    <Border x:Name="RepositoryCard" Background="#F8F9FD" BorderBrush="#E7E8F2" BorderThickness="1" CornerRadius="15">
+                        <Border CornerRadius="14" BorderBrush="{StaticResource Purple}" BorderThickness="0,0,0,4" Padding="17,15,17,14">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Border x:Name="Portrait" DockPanel.Dock="Right" Width="68" Height="68" CornerRadius="13" VerticalAlignment="Top" Margin="14,4,0,0"
+                                            RenderOptions.BitmapScalingMode="HighQuality">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="Assets/Author.jpg" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                    <StackPanel>
+                                        <TextBlock FontSize="23" Foreground="#4D556D">Nlko973<Run Foreground="#9298AA">/</Run><Run FontWeight="Bold" Foreground="{StaticResource Ink}">Linguist</Run></TextBlock>
+                                        <TextBlock x:Name="RepositoryDescription" Text="{Binding Description}" ToolTip="{Binding Description}"
+                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontSize="13" LineHeight="18"
+                                                   MaxHeight="56" Margin="0,5,0,0" Foreground="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Border Background="#E2E5EF" Height="1" Margin="0,16,0,12"/>
+                                <UniformGrid Rows="1" Columns="4">
+                                    <UniformGrid.Resources>
+                                        <Style TargetType="Path">
+                                            <Setter Property="Width" Value="17"/>
+                                            <Setter Property="Height" Value="17"/>
+                                            <Setter Property="Stretch" Value="Uniform"/>
+                                            <Setter Property="StrokeThickness" Value="1.5"/>
+                                            <Setter Property="Stroke" Value="#606A83"/>
+                                            <Setter Property="StrokeLineJoin" Value="Round"/>
+                                            <Setter Property="StrokeStartLineCap" Value="Round"/>
+                                            <Setter Property="StrokeEndLineCap" Value="Round"/>
+                                            <Setter Property="Margin" Value="0,1,7,0"/>
+                                        </Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontSize" Value="12"/>
+                                            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                                            <Setter Property="Margin" Value="0,3,0,0"/>
+                                        </Style>
+                                        <Style x:Key="Metric" TargetType="TextBlock">
+                                            <Setter Property="FontSize" Value="16"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                        </Style>
+                                    </UniformGrid.Resources>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Path Data="M8,3 A3.5,3.5 0 1 1 8,10 A3.5,3.5 0 1 1 8,3 M1,20 V18 Q1,14 6,14 H10 Q15,14 15,18 V20 M16,3 Q22,6 16,10 M18,14 Q22,14 22,19 V20"/>
+                                            <TextBlock Text="{Binding Contributors}" Style="{StaticResource Metric}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Участники"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Path Data="M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 M12,11 A1,1 0 1 1 12,13 A1,1 0 1 1 12,11"/>
+                                            <TextBlock Text="{Binding Issues}" Style="{StaticResource Metric}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Задачи" ToolTip="Открытые задачи на GitHub"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Path Data="M12,2 L15,8.5 L22,9.3 L17,14.4 L18.2,21.5 L12,18 L5.8,21.5 L7,14.4 L2,9.3 L9,8.5 Z"/>
+                                            <TextBlock Text="{Binding Stars}" Style="{StaticResource Metric}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Звёзды"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Path Data="M5,2 A2.3,2.3 0 1 1 5,6.6 A2.3,2.3 0 1 1 5,2 M19,2 A2.3,2.3 0 1 1 19,6.6 A2.3,2.3 0 1 1 19,2 M5,6.6 V9 Q5,12 8,12 H16 Q19,12 19,9 V6.6 M12,12 V17 M12,17 A2.3,2.3 0 1 1 12,21.6 A2.3,2.3 0 1 1 12,17"/>
+                                            <TextBlock Text="{Binding Forks}" Style="{StaticResource Metric}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Форки"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <StackPanel x:Name="Details" Visibility="Collapsed">
+                        <TextBlock FontSize="14" LineHeight="20" TextWrapping="Wrap" Margin="0,0,0,9"
+                                   Text="Доли языков считаются по размеру исходников в байтах. Библиотеки, документация и сгенерированный код по возможности исключаются."/>
+                        <TextBlock Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" LineHeight="18"
+                                   Text="Каталог языков, цвета и правила распознавания взяты из GitHub Linguist. Результат локального анализа может отличаться от статистики GitHub."/>
+                        <ScrollViewer Height="100" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto" Background="#F6F7FB" Padding="10">
+                            <TextBlock x:Name="License" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Muted}"/>
+                        </ScrollViewer>
+                    </StackPanel>
+                    <TextBlock Margin="1,16,0,12" FontSize="14" Foreground="{StaticResource Muted}">
                         Автор — <Run FontWeight="SemiBold" Foreground="{StaticResource Ink}">Niko</Run>   ·   <Hyperlink
                             x:Name="ProjectLink" Foreground="{StaticResource Purple}" NavigateUri="https://github.com/Nlko973/Linguist"
                             RequestNavigate="OpenProject">github.com/Nlko973/Linguist</Hyperlink>
                     </TextBlock>
-                    <TextBlock FontSize="14" LineHeight="21" TextWrapping="Wrap" Margin="0,18,0,12"
-                               Text="Доли языков считаются по размеру исходников в байтах. Библиотеки, документация и сгенерированный код по возможности исключаются."/>
-                    <TextBlock Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" LineHeight="19"
-                               Text="Каталог языков, цвета и правила распознавания взяты из GitHub Linguist. Результат локального анализа может отличаться от статистики GitHub."/>
-                    <Expander Header="Лицензии каталога и иконок" FontSize="13" Foreground="{StaticResource Purple}" Margin="0,16,0,0">
-                        <ScrollViewer Height="104" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto">
-                            <TextBlock x:Name="License" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Muted}"/>
-                        </ScrollViewer>
-                    </Expander>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" x:Name="ToggleDetails" Margin="-9,0,0,0" Style="{StaticResource Ghost}"
+                                Click="ToggleDetailsClick" FontSize="13">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="SectionTitle" Text="Об анализе и лицензиях"/>
+                                <Path Style="{StaticResource Icon}" x:Name="SectionArrow" Width="6" Height="10" Margin="8,2,0,0"
+                                      Data="M0,0 L4,4 L0,8" StrokeThickness="1.5" RenderTransformOrigin=".5,.5"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="ProjectSource" Text="Локальные данные" FontSize="12" Foreground="{StaticResource Muted}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                    </DockPanel>
                 </StackPanel>
             </Border>
         </Grid>
